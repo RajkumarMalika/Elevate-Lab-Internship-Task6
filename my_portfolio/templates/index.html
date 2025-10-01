@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Personal Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles can go here if needed */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* A light gray background */
+        }
+        .section-title {
+            @apply text-3xl font-bold text-gray-800 mb-8 text-center;
+        }
+        .card {
+            @apply bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:scale-105;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">My Portfolio</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition">About</a>
+                <a href="#projects" class="text-gray-600 hover:text-indigo-600 transition">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2">
+            <a href="#about" class="block text-gray-600 hover:text-indigo-600 transition">About</a>
+            <a href="#projects" class="block text-gray-600 hover:text-indigo-600 transition">Projects</a>
+            <a href="#contact" class="block text-gray-600 hover:text-indigo-600 transition">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- Hero/About Section -->
+        <section id="about" class="text-center py-20">
+            <img src="https://as2.ftcdn.net/jpg/04/29/21/19/1000_F_429211998_Y6Knt6xO74PKn1BkdlOqzH1vyoCEapvz.jpg" alt="Your Name" class="w-40 h-40 rounded-full mx-auto mb-6 border-4 border-white shadow-lg">
+            <h1 class="text-5xl font-extrabold text-gray-900 mb-2">Raj Kumar</h1>
+            <p class="text-xl text-indigo-600 font-medium mb-6">Full-Stack Developer & Tech Enthusiast</p>
+            <p class="max-w-3xl mx-auto text-lg leading-relaxed">
+                Welcome to my digital space! I'm a passionate developer with a love for building innovative and user-friendly web applications. I specialize in Python, Flask, and modern front-end technologies.
+            </p>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <h2 class="section-title">My Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="card">
+                    <img src="https://placehold.co/600x400/e0e7ff/3730a3?text=Project+One" alt="Project 1" class="rounded-t-lg mb-4">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">E-commerce Platform</h3>
+                    <p class="mb-4">A fully-featured e-commerce website built with Flask, Stripe for payments, and a PostgreSQL database.</p>
+                    <a href="#" class="text-indigo-600 font-semibold hover:underline">View Details &rarr;</a>
+                </div>
+                <!-- Project 2 -->
+                <div class="card">
+                    <img src="https://placehold.co/600x400/e0e7ff/3730a3?text=Project+Two" alt="Project 2" class="rounded-t-lg mb-4">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Task Management App</h3>
+                    <p class="mb-4">A responsive task management application to help users stay organized, featuring drag-and-drop functionality.</p>
+                    <a href="#" class="text-indigo-600 font-semibold hover:underline">View Details &rarr;</a>
+                </div>
+                <!-- Project 3 -->
+                <div class="card">
+                    <img src="https://placehold.co/600x400/e0e7ff/3730a3?text=Project+Three" alt="Project 3" class="rounded-t-lg mb-4">
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Data Visualization Dashboard</h3>
+                    <p class="mb-4">An interactive dashboard for visualizing complex datasets using Python, Pandas, and Plotly.js.</p>
+                    <a href="#" class="text-indigo-600 font-semibold hover:underline">View Details &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <form action="/submit_form" method="post">
+                    <div id="form-success-message" class="hidden mb-4 p-4 text-green-800 bg-green-100 border border-green-200 rounded-md">
+                        Thank you for your message! I'll get back to you soon.
+                    </div>
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-indigo-700 transition duration-300">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 John Doe. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // JavaScript to show form submission success message
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('success') === 'true') {
+                const successMessage = document.getElementById('form-success-message');
+                successMessage.classList.remove('hidden');
+                // Optional: scroll to the contact form to show the message
+                document.getElementById('contact').scrollIntoView();
+            }
+        });
+    </script>
+
+</body>
+</html>
